@@ -1,7 +1,7 @@
 {
   "name": "server",
   "version": "1.0.0",
-  "description": "CRM AVEZA SERVER",
+  "description": "NUTRISHIFT SERVER",
   "main": "index.js",
   "type": "module",
   "scripts": {
@@ -9,10 +9,11 @@
     "dev": "nodemon Server/index.js"
   },
   "keywords": [
-    "CRM",
-    "AVEZA",
+    "SHIFT",
+    "NUTRILIGHT",
     "WEB",
-    "APPLICATION"
+    "APPLICATION",
+    "SCHEDULER"
   ],
   "author": "Julian Arango",
   "license": "ISC",
@@ -22,20 +23,15 @@
     "dotenv": "^16.4.5",
     "express": "^4.18.2",
     "googleapis": "^140.0.0",
-    "mercadopago": "^2.0.10",
     "mongoose": "^8.1.1",
     "morgan": "^1.10.0",
-    "mysql": "^2.18.1",
-    "node-cron": "^4.2.1",
     "nodemailer": "^6.9.14",
     "pg": "^8.11.3",
     "react-router-dom": "^6.22.3",
     "render": "^0.1.4",
     "sequelize": "^6.37.1",
-    "twilio": "^5.0.1"
   },
   "devDependencies": {
-    "cypress": "^13.13.3",
-    "nodemon": "^3.1.0"
+  "nodemon": "^3.1.0"
   }
 }

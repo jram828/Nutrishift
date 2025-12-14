@@ -23,7 +23,7 @@ server.use(morgan("dev"));
 server.use(express.json());
 server.use(cors());
 
-server.use("/crmAveza", router); //Manejador de rutas 'REST'
+server.use("/scheduler", router); //Manejador de rutas 'REST'
 
 server.use(express.static(path.join(dirname, 'dist')))
 
@@ -38,16 +38,13 @@ server.use((err, req, res, next) => {
   res.status(status).json({ error: message });
 });
 
-const PORT = env.PORT || 3001;
+const PORT = env.PORT || 4000;
 
-import './Server/jobs/gmailCron.js'; // Importar el cron para que se ejecute al iniciar el servidor
+// import './Server/jobs/gmailCron.js'; // Importar el cron para que se ejecute al iniciar el servidor
 
 server.listen(PORT, () => {
   console.log(`Server listening on port http://localhost:${PORT} in ${env.status}`);
 });
-
-
-
 
 
 

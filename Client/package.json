@@ -3,10 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "react-router build",
-    "dev": "react-router dev",
-    "start": "react-router-serve ./build/server/index.js",
-    "typecheck": "react-router typegen && tsc"
+    "dev": "cross-env NODE_ENV=development concurrently \"vite\" \"nodemon server.js\"",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "cross-env NODE_ENV=development concurrently \"vite preview\" \"nodemon server.js\"",
+    "start": "cross-env NODE_ENV=production node server.js"
   },
   "dependencies": {
     "@react-router/node": "7.10.1",
@@ -14,17 +15,29 @@
     "isbot": "^5.1.31",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
-    "react-router": "7.10.1"
+    "react-router": "7.10.1",
+    "@emotion/react": "11.13.0",
+    "@emotion/styled": "11.13.0",
+    "@mui/material": "6.1.6",
+    "@mui/x-data-grid": "7.8.0",
+    "@reduxjs/toolkit": "2.2.6",
+    "react-redux": "9.1.2",
+    "axios": "1.7.7"
   },
   "devDependencies": {
+    "@eslint/js": "^9.11.1",
+    "autoprefixer": "^10.4.21",
+    "concurrently": "^9.0.1",
+    "eslint": "^9.11.1",
+    "eslint-plugin-react": "^7.37.0",
+    "eslint-plugin-react-hooks": "^5.1.0-rc.0",
+    "eslint-plugin-react-refresh": "^0.4.12",
+    "globals": "^15.9.0",
+    "postcss": "^8.5.6",
     "@react-router/dev": "7.10.1",
     "@tailwindcss/vite": "^4.1.13",
-    "@types/node": "^22",
-    "@types/react": "^19.2.7",
-    "@types/react-dom": "^19.2.3",
     "tailwindcss": "^4.1.13",
     "typescript": "^5.9.2",
-    "vite": "^7.1.7",
-    "vite-tsconfig-paths": "^5.1.4"
+    "vite": "^7.1.7"
   }
 }
