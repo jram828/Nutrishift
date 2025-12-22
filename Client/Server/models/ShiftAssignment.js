@@ -1,5 +1,6 @@
 // Server/models/ShiftAssignment.js
 import { DataTypes } from "sequelize";
+
 export default (sequelize) =>
   sequelize.define(
     "ShiftAssignment",
@@ -11,11 +12,12 @@ export default (sequelize) =>
       date: { type: DataTypes.DATEONLY, allowNull: false },
     },
     {
-      tableName: "shift_assignments",
+      tableName: "shift_assignments", timestamps: false,
       indexes: [
         {
           unique: true,
           fields: ["weekScheduleId", "employeeId", "date", "shiftTemplateId"],
+          name: "unique_shift_assignment", // 👈 nombre explícito para evitar conflictos
         },
       ],
     }

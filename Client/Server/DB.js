@@ -7,8 +7,8 @@ import EmployeeModel from './models/Employee.js';
 import ShiftTemplateModel from './models/ShiftTemplate.js';
 import WeekScheduleModel from './models/WeekSchedule.js';
 import ShiftAssignmentModel from './models/ShiftAssignment.js';
-
-
+import ShiftModel from './models/Shift.js';
+import UserModel from './models/User.js';
 
 config(); // Cargar variables de entorno desde el archivo .env
 
@@ -42,6 +42,8 @@ const Employee = EmployeeModel(sequelize);
 const ShiftTemplate = ShiftTemplateModel(sequelize);
 const WeekSchedule = WeekScheduleModel(sequelize);
 const ShiftAssignment = ShiftAssignmentModel(sequelize);
+const Shift = ShiftModel(sequelize);
+const User = UserModel(sequelize);
 
 // Relaciones
 City.hasMany(Store, { foreignKey: 'cityId' });
@@ -65,6 +67,8 @@ Employee.hasMany(ShiftAssignment, { foreignKey: 'employeeId' });
 ShiftAssignment.belongsTo(ShiftTemplate, { foreignKey: 'shiftTemplateId' });
 ShiftTemplate.hasMany(ShiftAssignment, { foreignKey: 'shiftTemplateId' });
 
+Employee.hasMany(Shift, { foreignKey: 'employeeId' });
+Shift.belongsTo(Employee, { foreignKey: 'employeeId' });
 
 const models = {
   ...sequelize.models,

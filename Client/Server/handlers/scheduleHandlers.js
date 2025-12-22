@@ -1,5 +1,5 @@
-import { postSchedule } from "../controllers/schedule/postSchedule";
-import { publishSchedule } from "../controllers/schedule/publishSchedule";
+import { postSchedule } from "../controllers/schedule/postSchedule.js";
+import { publishSchedule } from "../controllers/schedule/publishSchedule.js";
 
 const postScheduleHandler = async (req, res) => {
   let response;

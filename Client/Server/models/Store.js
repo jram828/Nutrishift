@@ -10,5 +10,5 @@ export default (sequelize) =>
       minStaffPerShift: { type: DataTypes.INTEGER, defaultValue: 1 },
       requiresFixedSeller: { type: DataTypes.BOOLEAN, defaultValue: false },
     },
-    { tableName: "stores" }
+    { tableName: "stores", timestamps: false  }
   );

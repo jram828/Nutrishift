@@ -1,27 +1,54 @@
 import { models } from "../../DB.js";
 
-const { Store, Employee, ShiftTemplate, WeekSchedule, ShiftAssignment } =  models;
+const { Store, Employee, ShiftTemplate, WeekSchedule, ShiftAssignment } =
+  models;
 
-import { buildAndSolveILP } from "../services/ilpOptimizer.js";
+import { buildAndSolveILP } from "../../services/ilpOptimizer.js";
 
-const postSchedule = async (storeId, weekStartDate ) => {
+const postSchedule = async (storeId, weekStartDate) => {
   try {
-       const store = await Store.findByPk(storeId);
+    const store = await Store.findByPk(storeId);
+    console.log(
+      "Generating schedule for Store:",
+      storeId,
+      "Week starting:",
+      weekStartDate
+    );
     if (!store) return res.status(404).json({ error: "Store not found" });
 
     const employees = await Employee.findAll({ where: { storeId } });
+    console.log("Found employees:", employees.length);
+
     const shiftTemplates = await ShiftTemplate.findAll({ where: { storeId } });
+    console.log("Found shift templates:", shiftTemplates.length);
+
+    const availability = {};
+  employees.forEach(e => {
+    const base = e.availability || {};
+    availability[e.id] = {
+      Mon: base.Mon || shiftTemplates.map(st => st.name),
+      Tue: base.Tue || shiftTemplates.map(st => st.name),
+      Wed: base.Wed || shiftTemplates.map(st => st.name),
+      Thu: base.Thu || shiftTemplates.map(st => st.name),
+      Fri: base.Fri || shiftTemplates.map(st => st.name),
+      Sat: base.Sat || shiftTemplates.map(st => st.name),
+      Sun: base.Sun || shiftTemplates.map(st => st.name),
+    };
+  });
+
 
     const sol = await buildAndSolveILP({
       store,
       weekStartDate,
       employees,
       shiftTemplates,
+      availability,
     });
+
+    console.log("ILP Solution:", sol);
+
     if (!sol || sol.result.status !== "OPTIMAL") {
-      return res
-        .status(400)
-        .json({ error: "No optimal solution", detail: sol?.result });
+      return { error: "No optimal solution", detail: sol?.result };
     }
 
     const start = new Date(weekStartDate);
@@ -34,6 +61,8 @@ const postSchedule = async (storeId, weekStartDate ) => {
       weekEndDate: end.toISOString().slice(0, 10),
       status: "draft",
     });
+
+    console.log("Created WeekSchedule:", ws);
 
     const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
     const assignments = [];
@@ -53,10 +82,12 @@ const postSchedule = async (storeId, weekStartDate ) => {
       }
     });
 
-    await ShiftAssignment.bulkCreate(assignments);
+    const sa = await ShiftAssignment.bulkCreate(assignments);
+    console.log("Created ShiftAssignments:", sa.length);
+
     return { weekSchedule: ws, assignments };
   } catch (error) {
-    console.error("❌ Error al transferir crear los horarios:", error.message);
+    console.error("❌ Error al crear los horarios:", error.message);
   }
 };
 export { postSchedule };

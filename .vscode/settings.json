@@ -1,5 +1,6 @@
 {
     "conventionalCommits.scopes": [
-        "Back End Structure"
+        "Back End Structure",
+        "Implementing Shift control modules (Still incomplete)"
     ]
 }

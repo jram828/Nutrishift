@@ -12,5 +12,5 @@ export default (sequelize) =>
       hours: { type: DataTypes.INTEGER, allowNull: false }, // derivado
       requiredRoles: { type: DataTypes.JSON, allowNull: false }, // { seller:1, cashier:1 }
     },
-    { tableName: "shift_templates" }
+    { tableName: "shift_templates", timestamps: false  }
   );

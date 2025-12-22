@@ -13,5 +13,5 @@ export default (sequelize) =>
         defaultValue: "draft",
       },
     },
-    { tableName: "week_schedules" }
+    { tableName: "week_schedules", timestamps: false  }
   );
